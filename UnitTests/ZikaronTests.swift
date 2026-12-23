@@ -28,11 +28,11 @@ final class ZikaronTests: XCTestCase {
         XCTAssertEqual(b.moves, 4)
     }
 
-    func testBrokenPhotoIsRejected() {
+    @MainActor func testBrokenPhotoIsRejected() {
         XCTAssertFalse(Library.store(photo: Data([1, 2, 3]), for: Item()))
     }
 
-    func testColumnsFitAllCards() {
+    @MainActor func testColumnsFitAllCards() {
         for n in [6, 12, 16, 20, 24] {
             let c = GameView.columns(n, in: CGSize(width: 340, height: 560))
             XCTAssertTrue((2...8).contains(c))

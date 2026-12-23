@@ -31,7 +31,7 @@ final class Library: ObservableObject {
     static let minPhotos = 3
     static let maxPhotos = 12
 
-    static var root: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
+    nonisolated static var root: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
     static func photoURL(_ item: Item) -> URL { root.appendingPathComponent("\(item.id.uuidString).jpg") }
     static func voiceURL(_ item: Item) -> URL { root.appendingPathComponent("\(item.id.uuidString).m4a") }
     static func hasVoice(_ item: Item) -> Bool { FileManager.default.fileExists(atPath: voiceURL(item).path) }
